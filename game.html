@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Death Squadron | Master Integration</title>
+    <style>
+        /* --- 1. THE STYLES (CSS) --- */
+        :root {
+            --ds-red: #ff4d4d;
+            --ds-gold: #ffd700;
+            --ds-purple: #8a2be2;
+            --ds-bg: #0d0d12;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background-color: var(--ds-bg);
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            padding: 20px;
+        }
+
+        /* Glassmorphism HUD */
+        .hud-panel {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-card {
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border-bottom: 3px solid var(--ds-red);
+        }
+
+        /* Admin & Logic Sections */
+        .section-title {
+            color: var(--ds-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 1px solid var(--ds-gold);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            background: var(--ds-red);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ff0000;
+            box-shadow: 0 0 15px var(--ds-red);
+        }
+
+        .code-block {
+            background: #000;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            border: 1px solid #333;
+        }
+
+        .tag-awakened {
+            color: var(--ds-purple);
+            text-shadow: 0 0 10px var(--ds-purple);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header style="text-align: center; padding: 40px 0;">
+        <h1 style="color: var(--ds-red); font-size: 3.5rem; margin: 0; text-shadow: 0 0 20px rgba(255, 77, 77, 0.5);">DEATH SQUADRON</h1>
+        <p style="letter-spacing: 5px; color: #888;">GLOBAL INTEGRATION SYSTEM V1.0</p>
+    </header>
+
+    <div class="hud-panel">
+        <h2 class="section-title">In-Game HUD Preview</h2>
+        <div class="status-grid">
+            <div class="stat-card">
+                <small>CURRENT TITLE</small><br>
+                <span class="tag-awakened">THE AWAKENED</span>
+            </div>
+            <div class="stat-card">
+                <small>BELI BALANCE</small><br>
+                <span style="color: #4CAF50; font-size: 1.5rem;">$4,250,000</span>
+            </div>
+            <div class="stat-card">
+                <small>FRAGMENTS</small><br>
+                <span style="color: var(--ds-purple); font-size: 1.5rem;">12,500 ƒ</span>
+            </div>
+            <div class="stat-card">
+                <small>GLOBAL STOCK</small><br>
+                <span id="stock-name" style="color: var(--ds-gold);">Buddha (Legendary)</span>
+            </div>
+        </div>
+        <p style="text-align: right; margin-top: 15px; font-weight: bold;">
+            NEXT ROTATION: <span id="timer" style="color: var(--ds-red);">59:59</span>
+        </p>
+    </div>
+
+    <div class="hud-panel">
+        <h2 class="section-title">Admin Command Center</h2>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn" onclick="alert('Admin Sword Spawned!')">Spawn Executioner Sword</button>
+            <button class="btn" style="background: var(--ds-purple);" onclick="toggleZen()">Toggle Zen Mode</button>
+            <button class="btn" style="background: #333; border: 1px solid var(--ds-gold);" onclick="issueBan()">Global Ban Hammer</button>
+        </div>
+        <div id="ban-log" style="margin-top: 15px; font-size: 0.8rem; color: #666;"></div>
+    </div>
+
+    <div class="hud-panel">
+        <h2 class="section-title">Integrated Backend Logic (Lua + Python)</h2>
+        
+        <p><strong>Server-Side Rewards & Global Multipliers:</strong></p>
+        <div class="code-block">
+-- LUA: Reward Stacking Engine<br>
+function awardPlayer(player, base)<br>
+&nbsp;&nbsp;local multiplier = getGlobalMult() -- From Python API<br>
+&nbsp;&nbsp;if player.isVIP then multiplier *= 2 end<br>
+&nbsp;&nbsp;player.Beli += (base * multiplier)<br>
+end
+        </div>
+
+        <br>
+        
+        <p><strong>Python Global Ban & Stock Verification:</strong></p>
+        <div class="code-block">
+# PYTHON: Master Security & Economy<br>
+@app.route('/check_ban')<br>
+def verify(user_id):<br>
+&nbsp;&nbsp;if user_id in BAN_DB: return {"status": "KICK"}<br>
+&nbsp;&nbsp;return {"status": "ALLOW"}
+        </div>
+    </div>
+
+    <div class="hud-panel" style="border-left: 5px solid var(--ds-gold);">
+        <h2 class="section-title">Launch Patch Notes</h2>
+        <ul>
+            <li><strong>41 Unique Pups:</strong> Fully integrated with tiered rarity weights.</li>
+            <li><strong>Safe Trading:</strong> 40% value-parity algorithm active in the Cafe.</li>
+            <li><strong>Weekend Events:</strong> Auto-triggering 2x Beli via the Python Clock.</li>
+            <li><strong>Anti-Cheat:</strong> Global Ban list synchronized across all shards.</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    /* --- 3. THE LOGIC (JavaScript) --- */
+
+    // 1. Countdown Timer (1-Hour Loop)
+    function startTimer() {
+        let timeLeft = 3600;
+        const timerDisplay = document.getElementById('timer');
+        
+        setInterval(() => {
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+            timerDisplay.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            if (timeLeft <= 0) timeLeft = 3600;
+            timeLeft--;
+        }, 1000);
+    }
+
+    // 2. Admin Functions
+    function issueBan() {
+        const id = prompt("Enter User ID to Globally Ban:");
+        if (id) {
+            const log = document.getElementById('ban-log');
+            log.innerHTML += `[SECURITY] ID ${id} added to Global Blacklist (Python API Syncing...)<br>`;
+        }
+    }
+
+    function toggleZen() {
+        alert("ZEN AREA: VIP Multiplier x2 Enabled.");
+    }
+
+    // Initialize
+    window.onload = startTimer;
+</script>
+
+
+<div id="game-ui" style="background: #0a0a0c; color: white; padding: 20px; font-family: sans-serif; border: 2px solid red;">
+    <h2 style="color: #ffd700;">DEATH SQUADRON HUD</h2>
+    
+    <div class="stats">
+        <p>Bely: $<span id="bely-count">0</span></p>
+        <p>Status: <span id="vip-tag" style="color: #8a2be2;">VIP ACTIVE</span></p>
+    </div>
+
+    <hr>
+
+    <div class="shop">
+        <h3>GLOBAL STOCK</h3>
+        <div id="stock-list">Loading stock...</div>
+        <p id="timer" style="color: #ff4d4d;"></p>
+    </div>
+
+    <hr>
+
+    <div class="admin-panel" style="background: #1a1a1a; padding: 10px;">
+        <h4 style="color: red;">ADMIN CONSOLE</h4>
+        <button onclick="adminAction('ban')">GLOBAL BAN ID</button>
+        <button onclick="adminAction('sword')">SPAWN EXECUTIONER</button>
+    </div>
+</div>
+
+<script>
+    // Sync UI with Logic
+    async function updateUI() {
+        // Fetch Stock from Node.js API
+        const response = await fetch('/api/stock');
+        const stock = await response.json();
+        
+        document.getElementById('stock-list').innerHTML = stock.map(s => 
+            `<div>${s.name} - $${s.value.toLocaleString()}</div>`
+        ).join('');
+        
+        // Timer Logic
+        const now = new Date();
+        const mins = 59 - now.getMinutes();
+        const secs = 59 - now.getSeconds();
+        document.getElementById('timer').innerText = `NEXT ROTATION: ${mins}m ${secs}s`;
+    }
+
+    setInterval(updateUI, 1000);
+</script>
+
+</body>
+</html>

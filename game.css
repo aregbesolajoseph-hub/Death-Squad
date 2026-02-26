@@ -1,0 +1,99 @@
+/* Death Squadron: Global UI Theme */
+:root {
+    /* Color Palette */
+    --ds-main: #ff4d4d;          /* Squadron Red */
+    --ds-accent: #8a2be2;        /* Awakening Purple */
+    --ds-gold: #ffd700;          /* VIP/Stock Gold */
+    --ds-bg: rgba(10, 10, 12, 0.85);
+    --ds-border: rgba(255, 255, 255, 0.1);
+    
+    /* Effects */
+    --glass: blur(12px) saturate(160%);
+    --glow-red: 0 0 15px rgba(255, 77, 77, 0.5);
+    --glow-gold: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+/* 1. The Main Game HUD */
+.hud-container {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 20px;
+    background: var(--ds-bg);
+    backdrop-filter: var(--glass);
+    border: 1px solid var(--ds-border);
+    border-left: 4px solid var(--ds-main);
+    border-radius: 8px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    box-shadow: var(--glow-red);
+}
+
+/* 2. Trading System Slots */
+.trade-window {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    background: #0f0f12;
+    padding: 40px;
+    border: 2px solid var(--ds-border);
+    border-radius: 20px;
+}
+
+.item-slot {
+    width: 90px;
+    height: 90px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px dashed var(--ds-border);
+    transition: all 0.3s ease;
+}
+
+.item-slot:hover {
+    border-color: var(--ds-main);
+    background: rgba(255, 77, 77, 0.1);
+}
+
+/* 3. Admin Dashboard & Buttons */
+.admin-panel {
+    background: linear-gradient(135deg, #1a0505 0%, #050000 100%);
+    border: 1px solid var(--ds-main);
+}
+
+.ds-button {
+    background: var(--ds-main);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%); /* Tactical Shape */
+}
+
+.ds-button:active {
+    transform: scale(0.95);
+    box-shadow: inset 0 0 10px #000;
+}
+
+/* 4. Global Stock & Timers */
+.stock-timer {
+    color: var(--ds-gold);
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-shadow: var(--glow-gold);
+    animation: pulse 2s infinite;
+}
+
+/* 5. Animations */
+@keyframes pulse {
+    0% { opacity: 0.7; }
+    50% { opacity: 1; }
+    100% { opacity: 0.7; }
+}
+
+/* 6. Mobile Optimization */
+@media (max-width: 768px) {
+    .hud-container { width: 90%; left: 5%; }
+    .feature-grid { grid-template-columns: 1fr; }
+}
